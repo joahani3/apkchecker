@@ -71,3 +71,9 @@
 - 작업 목적 (Why): 책장이 특정 PC의 ~/coding 폴더만 스캔해, 다른 PC에서 만든 SMA 등의 저장소가 앱 책장에 나오지 않았음
 - 주요 변경 (What): coding-bookshelf 저장소에 build_shelf.py와 build-shelf 워크플로(2시간 주기) 추가. 앱은 기존과 같은 index.html을 조회하므로 동작 변경 없이 주석/문서만 갱신. versionCode 25 / versionName 3.24로 bump
 - 연계 영향 및 개선 과제 (TODO): 자동 갱신하려면 coding-bookshelf에 SHELF_TOKEN 시크릿 등록 필요. 등록 전에는 PC의 shelf.py가 index.html을 예전 방식으로 덮어쓸 수 있음
+
+- [2026-12-17] 서명 키 암호화 관리 구조 도입 (release 빌드는 sh로 복호화한 키값 사용)
+- 화면/기능 ID: 해당 없음 (빌드/배포 인프라)
+- 작업 목적 (Why): 키스토어와 keystore.properties가 평문으로 Git에 남거나 PC마다 흩어지는 것을 막고, 여러 PC에서 같은 키로 안전하게 release 빌드하기 위함.
+- 주요 변경 (What): scripts/keystore-encrypt.sh(OpenSSL AES-256-CBC, PBKDF2 200000회로 keystore-enc/*.enc 생성·검증), scripts/release-build.sh(비밀번호 입력→복호화→키값을 Gradle에 전달→빌드→평문 즉시 삭제) 추가. .gitignore에 평문 키 파일 제외 반영. Gradle 서명 설정은 수정하지 않고 기존 환경변수/keystore.properties 방식과 연동. CLAUDE.md에 릴리스 빌드 규칙 기록.
+- 연계 영향 및 개선 과제 (TODO): 과거 커밋에 평문 키가 남은 프로젝트(cafelog, noddan, shoplog)는 키 교체 또는 이력 정리 검토. 키가 없는 프로젝트(apkchecker, courtmroom)는 키 확보 후 암호화 필요. release-build.sh 실제 빌드 흐름 실기 검증 필요.
