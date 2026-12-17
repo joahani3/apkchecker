@@ -13,8 +13,8 @@ android {
         applicationId = "com.releasewatch.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 25
-        versionName = "3.24"
+        versionCode = 26
+        versionName = "3.25"
     }
 
     signingConfigs {
@@ -32,6 +32,9 @@ android {
 
     buildTypes {
         release {
+            // Same key as earlier debug-build releases, so installs update in place. The key is
+            // public (checked in); moving to a private key requires users to uninstall first.
+            signingConfig = signingConfigs.getByName("debug")
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
