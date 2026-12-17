@@ -66,3 +66,8 @@
 - 주요 변경 (What): RepoRelease/GitHubRepository에 needsWork 필드 추가: 오늘 push됐고(pushedToday) 그 push를 반영한 release가 아직 없거나(source가 release보다 최신) 설치 상태가 UP_TO_DATE가 아닌 경우에만 true. TODAY 탭 필터와 카드의 '작업필요' 배지, 전체 목록 최상단 정렬 기준을 모두 pushedToday에서 needsWork로 교체. 카드에 '최근 소스 수정: <날짜시간>'(repo.pushedAt) 줄을 needsWork일 때 추가. versionCode 24 / versionName 3.23으로 bump
 - 연계 영향 및 개선 과제 (TODO): release-apk.yml push 트리거로 CI가 debug APK를 빌드해 GitHub Release를 생성하면, 릴리즈 제목을 'apk v3.23' 형식으로 수동 변경 필요(워크플로 파일 수정 권한 없음); 업로드되는 apk 파일명을 'apkchecker.apk'로 바꾸는 작업이 이어서 필요함
 
+- [2026-12-17] 책장을 PC 폴더 스캔 대신 GitHub 저장소 목록 기준으로 생성하도록 변경; 3.24 빌드/릴리스
+- 화면/기능 ID: SCR-03 / FN-07
+- 작업 목적 (Why): 책장이 특정 PC의 ~/coding 폴더만 스캔해, 다른 PC에서 만든 SMA 등의 저장소가 앱 책장에 나오지 않았음
+- 주요 변경 (What): coding-bookshelf 저장소에 build_shelf.py와 build-shelf 워크플로(2시간 주기) 추가. 앱은 기존과 같은 index.html을 조회하므로 동작 변경 없이 주석/문서만 갱신. versionCode 25 / versionName 3.24로 bump
+- 연계 영향 및 개선 과제 (TODO): 자동 갱신하려면 coding-bookshelf에 SHELF_TOKEN 시크릿 등록 필요. 등록 전에는 PC의 shelf.py가 index.html을 예전 방식으로 덮어쓸 수 있음

@@ -209,7 +209,7 @@ class GitHubRepository(
         }
     }
 
-    // Synced by ~/.claude/scripts/shelf.py on every commit across the user's repos; kept in a
+    // Built from the GitHub repo list by the coding-bookshelf repo's build-shelf workflow; kept in a
     // private repo (rather than public GitHub Pages) since the page lists private repo names.
     suspend fun fetchBookshelfHtml(): Result<String> = runCatching {
         val owner = tokenStore.getUsername() ?: error("로그인이 필요합니다")
